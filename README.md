@@ -177,4 +177,6 @@ npx tsx --env-file=.env src/get-contract.ts
 
 ## Author
 
-renathalisa
+- **Discord:** renathalisa
+- **X:** rena_thalisa
+- **Telegram:** renathalisa
