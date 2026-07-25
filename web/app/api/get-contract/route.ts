@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { contractsClient } from "@/server/circle";
+import { contractsClient } from "../circle";
 
 export async function POST(request: Request) {
   try {

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { walletsClient } from "@/server/circle";
+import { walletsClient } from "../circle";
 
 export async function POST() {
   try {
