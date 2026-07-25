@@ -172,3 +172,9 @@ npx tsx --env-file=.env src/get-contract.ts
 - `.env` is excluded from submission packaging
 - Circle credentials are loaded only at runtime via `--env-file=.env`
 - Wallet IDs, transaction IDs, and contract IDs above are from testnet execution
+
+---
+
+## Author
+
+renathalisa
