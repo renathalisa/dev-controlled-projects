@@ -14,7 +14,7 @@ const endpoints: Record<string, { title: string; env: Record<string, string> }> 
   "get-contract": { title: "Get Contract", env: { CONTRACT_ID: "CONTRACT_ID" } },
 };
 
-const envValues: Record<string, Record<string, string>> = {
+const defaultEnvValues: Record<string, Record<string, string>> = {
   "create-wallet": {},
   "prepare-wallet": {},
   "deploy-erc20": {},
@@ -24,14 +24,15 @@ const envValues: Record<string, Record<string, string>> = {
   "get-contract": {},
 };
 
-function loadDefaults() {
+function loadDefaults(): Record<string, Record<string, string>> {
   try {
     const raw = localStorage.getItem("arc-web-env");
-    if (raw) setEnvValues(JSON.parse(raw));
+    if (raw) return JSON.parse(raw) as Record<string, Record<string, string>>;
   } catch {}
+  return defaultEnvValues;
 }
-function saveDefaults() {
-  localStorage.setItem("arc-web-env", JSON.stringify(envValues));
+function saveDefaults(values: Record<string, Record<string, string>>) {
+  localStorage.setItem("arc-web-env", JSON.stringify(values));
 }
 
 async function callApi(path: string, body: any) {
@@ -44,24 +45,30 @@ export default function Home() {
   const [tab, setTab] = useState<string>("create-wallet");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
-  const [envDraft, setEnvDraft] = useState<Record<string, Record<string, string>>>(envValues);
+  const [saved, setSaved] = useState<Record<string, Record<string, string>>>(loadDefaults);
+  const [draft, setDraft] = useState<Record<string, Record<string, string>>>(loadDefaults);
 
-  function setEnvValues(values: Record<string, Record<string, string>>) {
-    Object.assign(envValues, values);
-    setEnvDraft(values);
+  const envValues = saved;
+
+  function applyEnv(values: Record<string, Record<string, string>>) {
+    setSaved(values);
+    setDraft(values);
   }
 
   function updateEnv(tabKey: string, key: string, value: string) {
-    setEnvDraft((prev) => ({ ...prev, [tabKey]: { ...prev[tabKey], [key]: value } }));
+    setDraft((prev) => {
+      const next = { ...prev, [tabKey]: { ...prev[tabKey], [key]: value } };
+      saveDefaults(next);
+      setSaved(next);
+      return next;
+    });
   }
 
   async function run(tabKey: string) {
     setLoading(true);
     setResult(null);
-    saveDefaults();
-    Object.assign(envValues, envDraft);
     try {
-      const data = await callApi(tabKey, envValues[tabKey] || {});
+      const data = await callApi(tabKey, draft[tabKey] || {});
       setResult(data);
     } catch (e: any) {
       setResult({ ok: false, error: e?.message || "Terjadi kesalahan saat memanggil API." });
@@ -95,7 +102,7 @@ export default function Home() {
               <input
                 id={key}
                 className="input"
-                value={envDraft[tab]?.[key] || ""}
+                value={draft[tab]?.[key] || ""}
                 onChange={(event) => updateEnv(tab, key, event.target.value)}
                 placeholder={`Masukkan ${label}`}
               />

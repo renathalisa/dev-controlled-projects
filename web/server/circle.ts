@@ -1,5 +1,5 @@
-import pkgWallets from "@circle-fin/developer-controlled-wallets";
-import pkgContracts from "@circle-fin/smart-contract-platform";
+import * as pkgWallets from "@circle-fin/developer-controlled-wallets";
+import * as pkgContracts from "@circle-fin/smart-contract-platform";
 
 export const { initiateDeveloperControlledWalletsClient } = pkgWallets as any;
 export const { initiateSmartContractPlatformClient } = pkgContracts as any;
