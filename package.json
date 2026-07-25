@@ -14,7 +14,7 @@
     "check-transaction": "tsx --env-file=.env src/check-transaction.ts",
     "get-contract": "tsx --env-file=.env src/get-contract.ts",
     "check-balance": "tsx --env-file=.env src/check-balance.ts",
-    "typecheck": "tsx --check src/*.ts",
+    "typecheck": "tsc --noEmit -p .",
     "lint": "echo 'no linter configured'"
   },
   "dependencies": {
