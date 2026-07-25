@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+venv/
+
+# Local env / secrets
+.env
+.env.*
+
+# Artifacts/outputs
+dist/
+build/
+.next/
+out/
+coverage/
+logs/
+*.log
+*.dat
+recovery*
+recovery_file_*
+
+# Submission artifacts that should not be versioned
+ARC-BUILDER-SUBMISSION-CHECKLIST.txt
+ARC-BUILDER-SUBMISSION-README.txt
+ARC-SETUP-REPORT.txt
+CMD-OUTPUT.txt
+EXACT-CMD-OUTPUT.txt
+FINAL-CMD-OUTPUT.txt
+GITHUB-SETUP.md
+SESSION-OUTPUT.txt
+VERIFICATION-RESULTS.txt
+VERIFY-AFTER-IMPORT-FIX.txt

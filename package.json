@@ -1,0 +1,30 @@
+{
+  "name": "arc-testnet-w3s",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Arc Testnet demo using Circle Developer-Controlled Wallets SDK.",
+  "scripts": {
+    "create-wallet": "tsx --env-file=.env src/create-wallet.ts",
+    "deploy-erc20": "tsx --env-file=.env src/deploy-erc20.ts",
+    "deploy-erc721": "tsx --env-file=.env src/deploy-erc721.ts",
+    "deploy-erc1155": "tsx --env-file=.env src/deploy-erc1155.ts",
+    "deploy-airdrop": "tsx --env-file=.env src/deploy-airdrop.ts",
+    "send-usdc": "tsx --env-file=.env src/send-usdc.ts",
+    "check-transaction": "tsx --env-file=.env src/check-transaction.ts",
+    "get-contract": "tsx --env-file=.env src/get-contract.ts",
+    "check-balance": "tsx --env-file=.env src/check-balance.ts",
+    "typecheck": "tsx --check src/*.ts",
+    "lint": "echo 'no linter configured'"
+  },
+  "dependencies": {
+    "@circle-fin/developer-controlled-wallets": "^10.8.0",
+    "@circle-fin/smart-contract-platform": "^10.8.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2"
+  }
+}
